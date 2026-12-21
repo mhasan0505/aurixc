@@ -26,27 +26,27 @@ export function Navbar({
 }) {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const q = searchQuery.trim();
-    setMobileSearchOpen(false);
+    setSearchOpen(false);
     setMobileOpen(false);
     router.push(q ? `/shop?search=${encodeURIComponent(q)}` : "/shop");
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Left: Hamburger + Brand */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="xl:hidden p-2 -ml-2 rounded-xl text-slate-700 hover:bg-slate-100"
+            className="lg:hidden p-2 -ml-2 rounded-xl text-slate-700 hover:bg-slate-100"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
@@ -54,60 +54,32 @@ export function Navbar({
           <BrandLogo />
         </div>
 
-        {/* Center: Desktop Navigation */}
-        <nav className="hidden xl:flex items-center gap-1">
-          {/* Categories Mega Menu */}
-          <div className="relative group">
-            <Link
-              href="/shop"
-              className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100/80 inline-flex items-center gap-1 transition-colors"
-            >
-              Categories <ChevronDown className="w-3.5 h-3.5 opacity-60" />
-            </Link>
-            <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-[520px] z-40">
-              <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-5 grid grid-cols-2 gap-4">
-                {categories.map((cat) => (
-                  <div key={cat.id} className="space-y-1.5">
-                    <Link
-                      href={`/shop?category=${cat.slug}`}
-                      className="font-heading font-bold text-slate-950 hover:text-[#b89104] text-sm block"
-                    >
-                      {cat.name}
-                    </Link>
-                    <div className="space-y-1">
-                      {cat.children?.map((child) => (
-                        <Link
-                          key={child.id}
-                          href={`/shop?category=${child.slug}`}
-                          className="block text-xs text-slate-500 hover:text-slate-950 py-0.5"
-                        >
-                          {child.name}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+        {/* Center: Clean Minimal Navigation */}
+        <nav className="hidden lg:flex items-center gap-1 min-w-0">
+          <Link
+            href="/shop"
+            className="px-3 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/70 whitespace-nowrap transition-colors"
+          >
+            Shop
+          </Link>
 
           {categories.slice(0, 4).map((cat) => (
             <div key={cat.id} className="relative group">
               <Link
                 href={`/shop?category=${cat.slug}`}
-                className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100/80 inline-flex items-center gap-1 transition-colors"
+                className="px-3 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/70 inline-flex items-center gap-1 whitespace-nowrap transition-colors"
               >
                 {cat.name}
                 {cat.children && cat.children.length > 0 && (
-                  <ChevronDown className="w-3.5 h-3.5 opacity-50" />
+                  <ChevronDown className="w-3 h-3 opacity-45" />
                 )}
               </Link>
               {cat.children && cat.children.length > 0 && (
-                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-56 z-40">
-                  <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-2">
+                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-52 z-40">
+                  <div className="bg-white rounded-2xl border border-slate-200 shadow-xl p-1.5">
                     <Link
                       href={`/shop?category=${cat.slug}`}
-                      className="block px-3 py-2 rounded-xl text-xs font-bold text-slate-950 hover:bg-amber-50"
+                      className="block px-3 py-2 rounded-xl text-xs font-semibold text-slate-950 hover:bg-amber-50"
                     >
                       All {cat.name}
                     </Link>
@@ -128,38 +100,27 @@ export function Navbar({
 
           <Link
             href="/lookbooks"
-            className="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100/80 transition-colors"
+            className="px-3 py-2 rounded-lg text-[13px] font-medium text-slate-600 hover:text-slate-950 hover:bg-slate-100/70 whitespace-nowrap transition-colors"
           >
             Lookbooks
           </Link>
         </nav>
 
-        {/* Right: Search, Account, Bag */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          <form onSubmit={handleSearch} className="hidden md:flex items-center relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search products..."
-              className="w-48 lg:w-56 pl-9 pr-4 py-2 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs focus:outline-none focus:bg-white focus:border-[#F1C207] transition-all"
-            />
-          </form>
-
+        {/* Right: Minimal Utility Actions */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setMobileSearchOpen((v) => !v)}
-            className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100"
-            aria-label="Search"
+            onClick={() => setSearchOpen((v) => !v)}
+            className="p-2 rounded-xl text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition-colors"
+            aria-label="Search products"
           >
-            <Search className="w-5 h-5" />
+            {searchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" />}
           </button>
 
           {user?.role === "admin" && (
             <Link
               href="/admin"
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold hover:bg-[#F1C207] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-100 text-amber-900 text-xs font-bold hover:bg-[#F1C207] transition-colors whitespace-nowrap"
             >
               <Shield className="w-3.5 h-3.5" /> CMS
             </Link>
@@ -167,7 +128,7 @@ export function Navbar({
 
           <Link
             href={user ? "/account" : "/login"}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-950 hover:bg-slate-100 text-xs font-medium whitespace-nowrap transition-colors"
           >
             <UserIcon className="w-4 h-4" />
             <span className="hidden sm:inline">{user ? user.name.split(" ")[0] : "Sign In"}</span>
@@ -175,7 +136,7 @@ export function Navbar({
 
           <Link
             href="/cart"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 transition-colors whitespace-nowrap"
           >
             <ShoppingBag className="w-4 h-4 text-[#F1C207]" />
             <span className="hidden sm:inline">Bag</span>
@@ -186,26 +147,34 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile Search Bar */}
-      {mobileSearchOpen && (
-        <div className="md:hidden px-4 pb-3 border-t border-slate-100 bg-white">
-          <form onSubmit={handleSearch} className="relative mt-2.5">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search fashion, electronics, crockeries, cosmetics..."
-              className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-[#F1C207]"
-              autoFocus
-            />
-          </form>
+      {/* Expandable Search Bar (all viewports) */}
+      {searchOpen && (
+        <div className="border-t border-slate-100 bg-white">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 py-3">
+            <form onSubmit={handleSearch} className="relative flex items-center gap-2">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search fashion, electronics, crockeries, cosmetics..."
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:bg-white focus:border-[#F1C207]"
+                autoFocus
+              />
+              <button
+                type="submit"
+                className="px-4 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 shrink-0"
+              >
+                Search
+              </button>
+            </form>
+          </div>
         </div>
       )}
 
       {/* Mobile Off-Canvas Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 xl:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden">
           <div
             className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}

@@ -21,8 +21,8 @@ export function BrandLogo({
           alt="Aurixc — Multi-Vendor Marketplace"
           className={
             inverted
-              ? "h-8 w-auto object-contain transition-transform group-hover:scale-[1.02]"
-              : "h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              ? "h-7 w-auto max-w-[140px] object-contain transition-transform group-hover:scale-[1.02]"
+              : "h-8 sm:h-9 w-auto max-w-[150px] object-contain transition-transform group-hover:scale-[1.02]"
           }
         />
       </span>
