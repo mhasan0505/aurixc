@@ -8,31 +8,23 @@ export function BrandLogo({
   inverted?: boolean;
 }) {
   return (
-    <Link href={href} className="inline-flex items-center gap-2.5 group shrink-0">
+    <Link href={href} className="inline-flex items-center shrink-0 group">
       <span
-        className={`w-9 h-9 rounded-xl flex items-center justify-center font-heading font-black text-lg transition-transform group-hover:scale-105 ${
+        className={
           inverted
-            ? "bg-[#F1C207] text-slate-950"
-            : "bg-slate-950 text-[#F1C207]"
-        }`}
+            ? "inline-flex items-center rounded-xl bg-white px-2.5 py-1.5 shadow-xs"
+            : "inline-flex items-center"
+        }
       >
-        A
-      </span>
-      <span className="flex flex-col leading-none">
-        <span
-          className={`font-heading font-black text-lg tracking-tight ${
-            inverted ? "text-white" : "text-slate-950"
-          }`}
-        >
-          AURIXC
-        </span>
-        <span
-          className={`text-[9px] uppercase tracking-[0.22em] font-semibold mt-0.5 ${
-            inverted ? "text-slate-400" : "text-slate-500"
-          }`}
-        >
-          Modern Commerce
-        </span>
+        <img
+          src="/images/aurixc/logo.png"
+          alt="Aurixc — Multi-Vendor Marketplace"
+          className={
+            inverted
+              ? "h-8 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+              : "h-10 sm:h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+          }
+        />
       </span>
     </Link>
   );
