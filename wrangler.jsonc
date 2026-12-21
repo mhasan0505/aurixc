@@ -1,0 +1,35 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "aurixc",
+	"main": "./worker/index.ts",
+	"compatibility_date": "2026-12-21",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"observability": {
+		"enabled": true,
+		"traces": {
+			"enabled": true
+		}
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "aurixc-db",
+			"database_id": "1a65c0b9-60c7-4ac6-bdd2-6bbfd7e39690",
+			"remote": true
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "BUCKET",
+			"bucket_name": "aurixc-media",
+			"remote": true
+		}
+	],
+	"vars": {
+		"SHURJOPAY_ENVIRONMENT": "sandbox",
+		"SHURJOPAY_SERVER_URL": "https://sandbox.shurjopayment.com/api",
+		"SHURJOPAY_PREFIX": "AUX"
+	}
+}
