@@ -71,6 +71,23 @@ export async function PUT(
       )
       .run();
 
+    if (typeof body.gallery_urls === "string") {
+      const galleryLines = body.gallery_urls
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      await db.prepare("DELETE FROM product_images WHERE product_id = ?").bind(productId).run();
+      if (galleryLines.length > 0) {
+        await db.batch(
+          galleryLines.map((url, idx) =>
+            db
+              .prepare("INSERT INTO product_images (product_id, image_path, is_primary, sort_order) VALUES (?, ?, ?, ?)")
+              .bind(productId, url, idx === 0 ? 1 : 0, idx)
+          )
+        );
+      }
+    }
+
     return NextResponse.json({ message: "Product updated." });
   } catch (error) {
     return NextResponse.json(

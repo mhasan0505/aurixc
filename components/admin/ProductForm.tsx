@@ -28,7 +28,7 @@ export function ProductForm({
     sizes: product?.sizes?.join(", ") || "Standard",
     colors: product?.colors?.join(", ") || "Default",
     featured_image: product?.featured_image || "",
-    gallery_urls: "",
+    gallery_urls: product?.images?.map((i) => i.image_path).join("\n") || "",
     is_featured: product ? product.is_featured === 1 : false,
     is_new_arrival: product ? product.is_new_arrival === 1 : false,
     is_bestseller: product ? product.is_bestseller === 1 : false,
@@ -36,11 +36,13 @@ export function ProductForm({
   });
 
   const [uploading, setUploading] = useState(false);
+  const [uploadingGallery, setUploadingGallery] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
     setUploading(true);
     setError(null);
@@ -54,6 +56,38 @@ export function ProductForm({
       setError(data.error || "Upload failed");
     } else {
       setForm((f) => ({ ...f, featured_image: data.url! }));
+    }
+  };
+
+  const handleGalleryUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (files.length === 0) return;
+    setUploadingGallery(true);
+    setError(null);
+    const uploaded: string[] = [];
+    for (const file of files) {
+      const fd = new FormData();
+      fd.append("file", file);
+      fd.append("folder", "products");
+      const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        setError(data.error || `Failed to upload ${file.name}`);
+        break;
+      }
+      uploaded.push(data.url);
+    }
+    setUploadingGallery(false);
+    if (uploaded.length > 0) {
+      setForm((f) => {
+        const existing = f.gallery_urls.split("\n").map((s) => s.trim()).filter(Boolean);
+        return {
+          ...f,
+          featured_image: f.featured_image || uploaded[0],
+          gallery_urls: [...existing, ...uploaded].join("\n"),
+        };
+      });
     }
   };
 
@@ -248,17 +282,39 @@ export function ProductForm({
           )}
         </div>
 
-        {!product && (
-          <div className="sm:col-span-2">
-            <label className="block font-bold text-slate-700 mb-1">Gallery Image URLs (one per line)</label>
-            <textarea
-              rows={2}
-              value={form.gallery_urls}
-              onChange={(e) => setForm({ ...form, gallery_urls: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200"
-            />
+        <div className="sm:col-span-2 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <label className="block font-bold text-slate-700">Gallery Images (one URL per line or upload multiple to R2)</label>
+            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white font-bold cursor-pointer hover:bg-slate-800">
+              <Upload className="w-3.5 h-3.5 text-[#F1C207]" />
+              {uploadingGallery ? "Uploading..." : "Upload Gallery"}
+              <input type="file" accept="image/*" multiple onChange={handleGalleryUpload} className="hidden" />
+            </label>
           </div>
-        )}
+          <textarea
+            rows={3}
+            value={form.gallery_urls}
+            onChange={(e) => setForm({ ...form, gallery_urls: e.target.value })}
+            placeholder="/api/media/products/..."
+            className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 font-mono"
+          />
+          {form.gallery_urls.trim() && (
+            <div className="flex flex-wrap gap-2">
+              {form.gallery_urls
+                .split("\n")
+                .map((u) => u.trim())
+                .filter(Boolean)
+                .map((u, idx) => (
+                  <img
+                    key={`${u}-${idx}`}
+                    src={resolveImageUrl(u)}
+                    alt=""
+                    className="w-16 h-16 rounded-xl object-contain bg-slate-50 border border-slate-200 p-1"
+                  />
+                ))}
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Flags */}
