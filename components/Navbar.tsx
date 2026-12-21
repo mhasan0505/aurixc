@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChevronDown,
   Menu,
@@ -30,6 +30,20 @@ export function Navbar({
   const [openAccordion, setOpenAccordion] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen]);
+
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const q = searchQuery.trim();
@@ -39,7 +53,8 @@ export function Navbar({
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <>
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Left: Hamburger + Brand */}
         <div className="flex items-center gap-3 shrink-0">
@@ -171,6 +186,7 @@ export function Navbar({
           </div>
         </div>
       )}
+      </header>
 
       {/* Mobile Off-Canvas Drawer */}
       {mobileOpen && (
@@ -186,6 +202,7 @@ export function Navbar({
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 className="p-2 rounded-xl text-slate-500 hover:bg-slate-100"
+                aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -261,6 +278,6 @@ export function Navbar({
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
