@@ -63,28 +63,30 @@ export function CategoriesManager({ categories }: { categories: Category[] }) {
       </form>
 
       <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 overflow-hidden">
-        <table className="w-full text-xs text-left">
-          <thead className="bg-slate-50 text-slate-500 uppercase text-[10px]">
-            <tr>
-              <th className="px-5 py-3">Name</th>
-              <th className="px-5 py-3">Slug</th>
-              <th className="px-5 py-3">Products</th>
-              <th className="px-5 py-3 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {categories.map((c) => (
-              <tr key={c.id}>
-                <td className="px-5 py-3 font-bold text-slate-950">{c.parent_id ? `↳ ${c.name}` : c.name}</td>
-                <td className="px-5 py-3 font-mono text-slate-500">{c.slug}</td>
-                <td className="px-5 py-3">{c.products_count ?? 0}</td>
-                <td className="px-5 py-3 text-right">
-                  <DeleteButton endpoint={`/api/admin/categories/${c.id}`} />
-                </td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs text-left min-w-[520px]">
+            <thead className="bg-slate-50 text-slate-500 uppercase text-[10px]">
+              <tr>
+                <th className="px-5 py-3">Name</th>
+                <th className="px-5 py-3">Slug</th>
+                <th className="px-5 py-3">Products</th>
+                <th className="px-5 py-3 text-right">Action</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {categories.map((c) => (
+                <tr key={c.id}>
+                  <td className="px-5 py-3 font-bold text-slate-950">{c.parent_id ? `↳ ${c.name}` : c.name}</td>
+                  <td className="px-5 py-3 font-mono text-slate-500">{c.slug}</td>
+                  <td className="px-5 py-3">{c.products_count ?? 0}</td>
+                  <td className="px-5 py-3 text-right">
+                    <DeleteButton endpoint={`/api/admin/categories/${c.id}`} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

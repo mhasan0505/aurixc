@@ -58,8 +58,8 @@ export function LookbooksManager({ lookbooks }: { lookbooks: Lookbook[] }) {
         <textarea rows={2} placeholder="Short Excerpt" value={form.excerpt} onChange={(e) => setForm({ ...form, excerpt: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-slate-200" />
         <textarea rows={4} placeholder="Editorial Story" value={form.content} onChange={(e) => setForm({ ...form, content: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-slate-200" />
         <div className="flex gap-2">
-          <input required placeholder="Cover Image URL/Path *" value={form.image_path} onChange={(e) => setForm({ ...form, image_path: e.target.value })} className="flex-1 px-3 py-2 rounded-xl border border-slate-200" />
-          <label className="px-3 py-2 rounded-xl bg-slate-950 text-white font-bold cursor-pointer inline-flex items-center gap-1">
+          <input required placeholder="Cover Image URL/Path *" value={form.image_path} onChange={(e) => setForm({ ...form, image_path: e.target.value })} className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200" />
+          <label className="px-3 py-2 rounded-xl bg-slate-950 text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
             <Upload className="w-3.5 h-3.5 text-[#F1C207]" /> {uploading ? "..." : "R2"}
             <input type="file" accept="image/*" onChange={handleUpload} className="hidden" />
           </label>
@@ -71,14 +71,16 @@ export function LookbooksManager({ lookbooks }: { lookbooks: Lookbook[] }) {
 
       <div className="lg:col-span-2 space-y-4">
         {lookbooks.map((lb) => (
-          <div key={lb.id} className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4">
-            <img src={resolveImageUrl(lb.image_path)} alt={lb.title} className="w-28 h-16 rounded-xl object-cover shrink-0" />
+          <div key={lb.id} className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <img src={resolveImageUrl(lb.image_path)} alt={lb.title} className="w-full sm:w-28 h-32 sm:h-16 rounded-xl object-cover shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-[10px] font-bold uppercase text-[#b89104]">{lb.season || "Editorial"}</p>
               <p className="font-heading font-bold text-sm text-slate-950 truncate">{lb.title}</p>
               <p className="text-xs text-slate-500 truncate">/{lb.slug}</p>
             </div>
-            <DeleteButton endpoint={`/api/admin/lookbooks/${lb.id}`} />
+            <div className="self-end sm:self-center shrink-0">
+              <DeleteButton endpoint={`/api/admin/lookbooks/${lb.id}`} />
+            </div>
           </div>
         ))}
       </div>

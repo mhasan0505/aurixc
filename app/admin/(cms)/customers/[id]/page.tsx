@@ -57,30 +57,32 @@ export default async function AdminCustomerDetailPage({
         <div className="p-5 border-b border-slate-100">
           <h3 className="font-heading font-bold text-sm text-slate-950">Customer Orders</h3>
         </div>
-        <table className="w-full text-xs text-left">
-          <thead className="bg-slate-50 text-slate-500 uppercase text-[10px]">
-            <tr>
-              <th className="px-5 py-3">Order #</th>
-              <th className="px-5 py-3">Date</th>
-              <th className="px-5 py-3">Payment</th>
-              <th className="px-5 py-3">Status</th>
-              <th className="px-5 py-3 text-right">Total</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {orders.map((o) => (
-              <tr key={o.id}>
-                <td className="px-5 py-3 font-mono font-bold">
-                  <Link href={`/admin/orders/${o.id}`} className="hover:underline">{o.order_number}</Link>
-                </td>
-                <td className="px-5 py-3 text-slate-500">{formatDate(o.created_at)}</td>
-                <td className="px-5 py-3"><OrderStatusBadge type="payment" value={o.payment_status} /></td>
-                <td className="px-5 py-3"><OrderStatusBadge type="order" value={o.status} /></td>
-                <td className="px-5 py-3 text-right font-bold">{formatPrice(o.total_amount)}</td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs text-left min-w-[540px]">
+            <thead className="bg-slate-50 text-slate-500 uppercase text-[10px]">
+              <tr>
+                <th className="px-5 py-3">Order #</th>
+                <th className="px-5 py-3">Date</th>
+                <th className="px-5 py-3">Payment</th>
+                <th className="px-5 py-3">Status</th>
+                <th className="px-5 py-3 text-right">Total</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {orders.map((o) => (
+                <tr key={o.id}>
+                  <td className="px-5 py-3 font-mono font-bold">
+                    <Link href={`/admin/orders/${o.id}`} className="hover:underline">{o.order_number}</Link>
+                  </td>
+                  <td className="px-5 py-3 text-slate-500">{formatDate(o.created_at)}</td>
+                  <td className="px-5 py-3"><OrderStatusBadge type="payment" value={o.payment_status} /></td>
+                  <td className="px-5 py-3"><OrderStatusBadge type="order" value={o.status} /></td>
+                  <td className="px-5 py-3 text-right font-bold">{formatPrice(o.total_amount)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

@@ -98,7 +98,7 @@ export function CartClient({ initialCart }: { initialCart: CartTotals }) {
 
   if (cart.items.length === 0) {
     return (
-      <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center space-y-4 max-w-lg mx-auto light-card-shadow">
+      <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-12 text-center space-y-4 max-w-lg mx-auto light-card-shadow">
         <div className="w-14 h-14 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center mx-auto">
           <ShoppingBag className="w-7 h-7" />
         </div>
@@ -137,29 +137,31 @@ export function CartClient({ initialCart }: { initialCart: CartTotals }) {
         <div className="lg:col-span-2 space-y-4">
           <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 light-card-shadow">
             {cart.items.map((item) => (
-              <div key={item.key} className="p-4 sm:p-5 flex items-center gap-4">
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  className="w-20 h-20 rounded-xl bg-slate-50 border border-slate-100 object-contain p-1.5 shrink-0"
-                />
-                <div className="flex-1 min-w-0 space-y-1">
-                  <Link
-                    href={item.slug ? `/shop/${item.slug}` : "/shop"}
-                    className="font-heading font-bold text-sm text-slate-950 hover:text-[#b89104] line-clamp-1"
-                  >
-                    {item.name}
-                  </Link>
-                  <p className="text-xs text-slate-500">
-                    Variant: <span className="font-semibold text-slate-700">{item.size}</span> ·{" "}
-                    Color: <span className="font-semibold text-slate-700">{item.color}</span>
-                  </p>
-                  <p className="font-heading font-black text-sm text-slate-950">
-                    {formatPrice(item.price)}
-                  </p>
+              <div key={item.key} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+                <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-50 border border-slate-100 object-contain p-1.5 shrink-0"
+                  />
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <Link
+                      href={item.slug ? `/shop/${item.slug}` : "/shop"}
+                      className="font-heading font-bold text-sm text-slate-950 hover:text-[#b89104] line-clamp-2 sm:line-clamp-1"
+                    >
+                      {item.name}
+                    </Link>
+                    <p className="text-xs text-slate-500">
+                      Variant: <span className="font-semibold text-slate-700">{item.size}</span> ·{" "}
+                      Color: <span className="font-semibold text-slate-700">{item.color}</span>
+                    </p>
+                    <p className="font-heading font-black text-sm text-slate-950">
+                      {formatPrice(item.price)}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-2 sm:gap-3">
+                <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 pl-19 sm:pl-0">
                   <input
                     type="number"
                     min={1}
@@ -186,10 +188,10 @@ export function CartClient({ initialCart }: { initialCart: CartTotals }) {
             ))}
           </div>
 
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3">
             <Link
               href="/shop"
-              className="text-xs font-bold text-slate-600 hover:text-slate-950"
+              className="text-xs font-bold text-slate-600 hover:text-slate-950 text-center sm:text-left py-1"
             >
               ← Continue Shopping
             </Link>
@@ -197,7 +199,7 @@ export function CartClient({ initialCart }: { initialCart: CartTotals }) {
               type="button"
               disabled={busy}
               onClick={updateBag}
-              className="px-5 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 disabled:opacity-50"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 disabled:opacity-50"
             >
               Update Bag Quantities
             </button>
@@ -229,12 +231,12 @@ export function CartClient({ initialCart }: { initialCart: CartTotals }) {
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
                   placeholder="e.g. AURIXC10"
-                  className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-mono uppercase focus:outline-none focus:border-[#F1C207]"
+                  className="flex-1 min-w-0 px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-mono uppercase focus:outline-none focus:border-[#F1C207]"
                 />
                 <button
                   type="submit"
                   disabled={busy}
-                  className="px-4 py-2 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800"
+                  className="px-4 py-2 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 shrink-0"
                 >
                   Apply
                 </button>

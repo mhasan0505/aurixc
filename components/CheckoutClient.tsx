@@ -67,10 +67,10 @@ export function CheckoutClient({
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <div className="lg:col-span-2 space-y-5 sm:space-y-6">
           {/* Step 1: Customer Details */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 light-card-shadow">
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 light-card-shadow">
             <h2 className="font-heading font-bold text-base text-slate-950 flex items-center gap-2.5">
               <span className="w-6 h-6 rounded-full bg-slate-950 text-[#F1C207] text-xs font-black inline-flex items-center justify-center">
                 1
@@ -113,7 +113,7 @@ export function CheckoutClient({
           </div>
 
           {/* Step 2: Delivery Destination */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 light-card-shadow">
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 light-card-shadow">
             <h2 className="font-heading font-bold text-base text-slate-950 flex items-center gap-2.5">
               <span className="w-6 h-6 rounded-full bg-slate-950 text-[#F1C207] text-xs font-black inline-flex items-center justify-center">
                 2
@@ -164,7 +164,7 @@ export function CheckoutClient({
           </div>
 
           {/* Step 3: Payment Selection */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 light-card-shadow">
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 light-card-shadow">
             <h2 className="font-heading font-bold text-base text-slate-950 flex items-center gap-2.5">
               <span className="w-6 h-6 rounded-full bg-slate-950 text-[#F1C207] text-xs font-black inline-flex items-center justify-center">
                 3
@@ -195,7 +195,7 @@ export function CheckoutClient({
 
         {/* Sticky Order Summary */}
         <div>
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4 sticky top-24 light-card-shadow">
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 space-y-4 lg:sticky lg:top-24 light-card-shadow">
             <h3 className="font-heading font-bold text-base text-slate-950">Order Summary</h3>
             <div className="divide-y divide-slate-100 max-h-64 overflow-y-auto">
               {cart.items.map((item) => (

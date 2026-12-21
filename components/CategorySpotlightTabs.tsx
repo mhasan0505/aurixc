@@ -31,13 +31,13 @@ export function CategorySpotlightTabs({
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap no-scrollbar">
           {categories.map((cat) => (
             <button
               key={cat.id}
               type="button"
               onClick={() => setActiveSlug(cat.slug)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-colors ${
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold transition-colors shrink-0 ${
                 cat.slug === activeCategory.slug
                   ? "bg-slate-950 text-white"
                   : "bg-white border border-slate-200 text-slate-700 hover:border-slate-400"
@@ -49,7 +49,7 @@ export function CategorySpotlightTabs({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

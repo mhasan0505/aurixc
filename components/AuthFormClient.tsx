@@ -43,8 +43,8 @@ export function AuthFormClient({ mode }: { mode: "login" | "register" }) {
   };
 
   return (
-    <div className="max-w-md mx-auto px-4 py-14">
-      <div className="bg-white rounded-3xl border border-slate-200 p-7 sm:p-8 space-y-6 light-card-shadow">
+    <div className="max-w-md mx-auto px-4 py-8 sm:py-14">
+      <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 space-y-6 light-card-shadow">
         <div className="text-center space-y-1.5">
           <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#b89104]">
             AURIXC ACCOUNT
@@ -105,7 +105,7 @@ export function AuthFormClient({ mode }: { mode: "login" | "register" }) {
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#F1C207]"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Phone</label>
                   <input

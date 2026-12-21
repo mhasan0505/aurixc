@@ -31,7 +31,7 @@ export default async function ProductShowPage({
   const related = relatedRows.map(mapProductRow);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10 sm:space-y-14">
       {/* Breadcrumb */}
       <nav className="text-xs text-slate-500 flex items-center gap-2 flex-wrap">
         <Link href="/" className="hover:text-slate-950">Home</Link>
@@ -76,8 +76,8 @@ export default async function ProductShowPage({
       {/* Related Products */}
       {related.length > 0 && (
         <section className="space-y-5 pt-8 border-t border-slate-200">
-          <h2 className="font-heading font-black text-2xl text-slate-950">You May Also Like</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <h2 className="font-heading font-black text-xl sm:text-2xl text-slate-950">You May Also Like</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

@@ -19,33 +19,33 @@ export function ProductCard({ product }: { product: Product }) {
         <img
           src={imageUrl}
           alt={product.name}
-          className="w-full h-full object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-contain p-2 sm:p-3 transition-transform duration-500 group-hover:scale-105"
           loading="lazy"
         />
 
         {/* Top-left badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1 sm:gap-1.5">
           {discountPct > 0 && (
-            <span className="px-2 py-0.5 rounded-lg bg-rose-600 text-white text-[10px] font-bold">
+            <span className="px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-lg bg-rose-600 text-white text-[9px] sm:text-[10px] font-bold">
               -{discountPct}%
             </span>
           )}
           {product.is_new_arrival === 1 && (
-            <span className="px-2 py-0.5 rounded-lg bg-[#F1C207] text-slate-950 text-[10px] font-black uppercase">
+            <span className="px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-lg bg-[#F1C207] text-slate-950 text-[9px] sm:text-[10px] font-black uppercase">
               NEW
             </span>
           )}
         </div>
 
         {/* Top-right stock badge */}
-        <div className="absolute top-3 right-3">
+        <div className="absolute top-2 right-2 sm:top-3 sm:right-3">
           {product.stock > 0 ? (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/95 border border-emerald-200 text-emerald-700 text-[10px] font-bold">
+            <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full bg-white/95 border border-emerald-200 text-emerald-700 text-[9px] sm:text-[10px] font-bold">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              In Stock
+              <span className="hidden xs:inline sm:inline">In Stock</span>
             </span>
           ) : (
-            <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">
+            <span className="px-1.5 sm:px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[9px] sm:text-[10px] font-bold">
               Sold Out
             </span>
           )}
@@ -59,39 +59,39 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </Link>
 
-      <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+      <div className="p-2.5 sm:p-4 flex-1 flex flex-col justify-between gap-2 sm:gap-3">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-1">
+          <div className="flex items-center justify-between gap-1.5 sm:gap-2 text-[10px] sm:text-[11px] text-slate-400 mb-1">
             <span className="font-semibold uppercase tracking-wider truncate">
               {product.category_name || "Curated"}
             </span>
             {product.stock > 0 && product.stock <= 5 && (
-              <span className="text-amber-600 font-bold shrink-0">Only {product.stock} left</span>
+              <span className="text-amber-600 font-bold shrink-0 hidden sm:inline">Only {product.stock} left</span>
             )}
           </div>
           <Link
             href={`/shop/${product.slug}`}
-            className="font-heading font-bold text-sm text-slate-900 group-hover:text-slate-950 line-clamp-2 leading-snug"
+            className="font-heading font-bold text-xs sm:text-sm text-slate-900 group-hover:text-slate-950 line-clamp-2 leading-snug"
           >
             {product.name}
           </Link>
         </div>
 
-        <div className="flex items-end justify-between gap-2 pt-2 border-t border-slate-100">
-          <div>
-            <p className="font-heading font-black text-base text-slate-950">
+        <div className="flex items-end justify-between gap-1.5 sm:gap-2 pt-2 border-t border-slate-100">
+          <div className="min-w-0">
+            <p className="font-heading font-black text-sm sm:text-base text-slate-950 truncate">
               {formatPrice(effectivePrice)}
             </p>
             {discountPct > 0 && (
-              <p className="text-xs text-slate-400 line-through">{formatPrice(product.price)}</p>
+              <p className="text-[10px] sm:text-xs text-slate-400 line-through truncate">{formatPrice(product.price)}</p>
             )}
           </div>
           <Link
             href={`/shop/${product.slug}`}
-            className="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 hover:bg-[#F1C207] hover:text-slate-950 inline-flex items-center justify-center transition-colors shrink-0"
+            className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg sm:rounded-xl bg-slate-100 text-slate-700 hover:bg-[#F1C207] hover:text-slate-950 inline-flex items-center justify-center transition-colors shrink-0"
             aria-label={`View ${product.name}`}
           >
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </Link>
         </div>
       </div>

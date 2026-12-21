@@ -44,9 +44,9 @@ export default async function OrderSuccessPage({
 
         {/* Metadata Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-slate-50 rounded-2xl border border-slate-200/80 p-4 text-xs">
-          <div>
+          <div className="min-w-0">
             <p className="text-slate-500">Order Number</p>
-            <p className="font-mono font-bold text-slate-950 mt-0.5">{order.order_number}</p>
+            <p className="font-mono font-bold text-slate-950 mt-0.5 break-all text-[11px] sm:text-xs">{order.order_number}</p>
           </div>
           <div>
             <p className="text-slate-500">Date</p>
@@ -81,13 +81,13 @@ export default async function OrderSuccessPage({
           <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
             {items.map((item) => (
               <div key={item.id} className="p-4 flex items-center justify-between gap-4 text-xs">
-                <div>
+                <div className="min-w-0">
                   <p className="font-bold text-slate-950">{item.product_name}</p>
                   <p className="text-slate-500">
                     {item.size} · {item.color} × {item.quantity}
                   </p>
                 </div>
-                <span className="font-bold text-slate-950">{formatPrice(item.subtotal)}</span>
+                <span className="font-bold text-slate-950 shrink-0">{formatPrice(item.subtotal)}</span>
               </div>
             ))}
           </div>
@@ -113,16 +113,16 @@ export default async function OrderSuccessPage({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 pt-2">
           <Link
             href={`/order/track?order_number=${encodeURIComponent(order.order_number)}`}
-            className="px-6 py-3 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800"
+            className="px-6 py-3 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 text-center"
           >
             Track This Order
           </Link>
           <Link
             href="/shop"
-            className="px-6 py-3 rounded-xl bg-[#F1C207] text-slate-950 font-heading font-black text-xs hover:bg-[#dfb204] inline-flex items-center gap-1.5"
+            className="px-6 py-3 rounded-xl bg-[#F1C207] text-slate-950 font-heading font-black text-xs hover:bg-[#dfb204] inline-flex items-center justify-center gap-1.5"
           >
             Continue Shopping <ArrowRight className="w-3.5 h-3.5" />
           </Link>

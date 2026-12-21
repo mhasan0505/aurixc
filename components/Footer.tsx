@@ -12,10 +12,10 @@ export function Footer({
   categories: Category[];
 }) {
   return (
-    <footer className="bg-white border-t border-slate-200 pt-12 pb-8 text-xs text-slate-600 mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <footer className="bg-white border-t border-slate-200 pt-10 sm:pt-12 pb-8 text-xs text-slate-600 mt-12 sm:mt-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         {/* Trust Strip */}
-        <div className="bg-stone-50 rounded-2xl border border-slate-200/80 p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="bg-stone-50 rounded-2xl border border-slate-200/80 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {[
             { icon: Truck, title: "Fast Nationwide Delivery", sub: `${settings.delivery_time_inside_dhaka} inside Dhaka` },
             { icon: RefreshCw, title: "7-Day Easy Returns", sub: settings.refund_timeline },
@@ -35,7 +35,7 @@ export function Footer({
         </div>
 
         {/* 4-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           <div className="space-y-3">
             <BrandLogo />
             <p className="text-slate-500 leading-relaxed">{settings.store_tagline}</p>
@@ -90,9 +90,9 @@ export function Footer({
         </div>
 
         {/* Payment Methods Bar */}
-        <div className="bg-slate-50/80 rounded-2xl border border-slate-200/80 px-5 py-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="px-2.5 py-1 rounded-lg bg-slate-950 text-[#F1C207] font-bold text-[10px] uppercase tracking-wider">
+        <div className="bg-slate-50/80 rounded-2xl border border-slate-200/80 px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center justify-between gap-3 sm:gap-4">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <span className="px-2.5 py-1 rounded-lg bg-slate-950 text-[#F1C207] font-bold text-[10px] uppercase tracking-wider shrink-0">
               Cash on Delivery
             </span>
             <span className="text-[11px] text-slate-500 font-medium">
@@ -112,7 +112,7 @@ export function Footer({
         </div>
 
         {/* Bottom Line */}
-        <div className="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500">
+        <div className="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 text-center sm:text-left">
           <p>© {new Date().getFullYear()} {settings.store_name}. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-slate-900">Privacy</Link>

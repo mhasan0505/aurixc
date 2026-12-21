@@ -116,18 +116,18 @@ export default async function TrackOrderPage({
 
             {/* 4-Step Timeline */}
             {order.status !== "cancelled" && (
-              <div className="grid grid-cols-4 gap-2 py-2">
+              <div className="grid grid-cols-4 gap-1.5 sm:gap-2 py-2">
                 {STEPS.map((step, idx) => {
                   const active = idx <= currentStepIdx;
                   return (
-                    <div key={step.key} className="text-center space-y-2">
+                    <div key={step.key} className="text-center space-y-1.5 sm:space-y-2">
                       <div
                         className={`h-2 rounded-full ${
                           active ? "bg-[#F1C207]" : "bg-slate-200"
                         }`}
                       />
                       <p
-                        className={`text-[11px] font-bold ${
+                        className={`text-[10px] sm:text-[11px] font-bold leading-tight ${
                           active ? "text-slate-950" : "text-slate-400"
                         }`}
                       >
@@ -156,11 +156,11 @@ export default async function TrackOrderPage({
 
             <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl">
               {items.map((item) => (
-                <div key={item.id} className="p-3.5 flex justify-between text-xs">
-                  <span className="font-semibold text-slate-900">
+                <div key={item.id} className="p-3.5 flex items-center justify-between gap-3 text-xs">
+                  <span className="font-semibold text-slate-900 min-w-0">
                     {item.product_name} × {item.quantity}
                   </span>
-                  <span className="font-bold text-slate-950">{formatPrice(item.subtotal)}</span>
+                  <span className="font-bold text-slate-950 shrink-0">{formatPrice(item.subtotal)}</span>
                 </div>
               ))}
             </div>

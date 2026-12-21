@@ -55,14 +55,14 @@ export function ProductDetailClient({ product }: { product: Product }) {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
       {/* Gallery */}
-      <div className="space-y-4">
-        <div className="relative aspect-square rounded-3xl bg-white border border-slate-200 overflow-hidden light-card-shadow">
+      <div className="space-y-3 sm:space-y-4">
+        <div className="relative aspect-square rounded-2xl sm:rounded-3xl bg-white border border-slate-200 overflow-hidden light-card-shadow">
           <img
             src={selectedImage}
             alt={product.name}
-            className="w-full h-full object-contain p-6"
+            className="w-full h-full object-contain p-4 sm:p-6"
           />
           {product.stock <= 0 && (
             <div className="absolute inset-0 bg-slate-950/50 backdrop-blur-xs flex items-center justify-center">
@@ -74,13 +74,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
         </div>
 
         {gallery.length > 1 && (
-          <div className="flex items-center gap-3 overflow-x-auto pb-1">
+          <div className="flex items-center gap-2.5 sm:gap-3 overflow-x-auto pb-1 no-scrollbar">
             {gallery.map((src, idx) => (
               <button
                 key={`${src}-${idx}`}
                 type="button"
                 onClick={() => setSelectedImage(src)}
-                className={`w-20 h-20 rounded-2xl border-2 bg-white p-1.5 shrink-0 overflow-hidden transition-all ${
+                className={`w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl border-2 bg-white p-1.5 shrink-0 overflow-hidden transition-all ${
                   selectedImage === src
                     ? "border-[#F1C207] ring-2 ring-[#F1C207]/30"
                     : "border-slate-200 hover:border-slate-400"
@@ -96,7 +96,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
       {/* Product Info & Add to Cart */}
       <div className="space-y-6">
         <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">
               {product.category_name || "Aurixc"}
             </span>
@@ -108,13 +108,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
         </div>
 
         {/* Price */}
-        <div className="flex items-baseline gap-3">
-          <span className="font-heading font-black text-3xl text-slate-950">
+        <div className="flex flex-wrap items-baseline gap-2.5 sm:gap-3">
+          <span className="font-heading font-black text-2xl sm:text-3xl text-slate-950">
             {formatPrice(effectivePrice)}
           </span>
           {discountPct > 0 && (
             <>
-              <span className="text-lg text-slate-400 line-through">
+              <span className="text-base sm:text-lg text-slate-400 line-through">
                 {formatPrice(product.price)}
               </span>
               <span className="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">
@@ -193,12 +193,13 @@ export function ProductDetailClient({ product }: { product: Product }) {
           )}
 
           {/* Quantity + Add to Bag */}
-          <div className="flex items-center gap-3 pt-2">
-            <div className="inline-flex items-center rounded-xl border border-slate-300 bg-white">
+          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 pt-2">
+            <div className="inline-flex items-center rounded-xl border border-slate-300 bg-white shrink-0">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 className="p-3 text-slate-600 hover:text-slate-950"
+                aria-label="Decrease quantity"
               >
                 <Minus className="w-4 h-4" />
               </button>
@@ -207,6 +208,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
                 type="button"
                 onClick={() => setQuantity((q) => Math.min(Math.max(1, product.stock), q + 1))}
                 className="p-3 text-slate-600 hover:text-slate-950"
+                aria-label="Increase quantity"
               >
                 <Plus className="w-4 h-4" />
               </button>
@@ -216,7 +218,7 @@ export function ProductDetailClient({ product }: { product: Product }) {
               type="button"
               disabled={loading || product.stock <= 0}
               onClick={handleAddToCart}
-              className="flex-1 py-3.5 px-6 rounded-xl bg-[#F1C207] text-slate-950 font-heading font-black text-sm hover:bg-[#dfb204] disabled:opacity-50 inline-flex items-center justify-center gap-2 transition-colors"
+              className="flex-1 min-w-[180px] py-3.5 px-6 rounded-xl bg-[#F1C207] text-slate-950 font-heading font-black text-sm hover:bg-[#dfb204] disabled:opacity-50 inline-flex items-center justify-center gap-2 transition-colors"
             >
               <ShoppingBag className="w-4 h-4" />
               {loading ? "Adding..." : "Add to Bag"}

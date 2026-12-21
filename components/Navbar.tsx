@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   ChevronDown,
   Menu,
@@ -55,13 +56,13 @@ export function Navbar({
   return (
     <>
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
         {/* Left: Hamburger + Brand */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden p-2 -ml-2 rounded-xl text-slate-700 hover:bg-slate-100"
+            className="lg:hidden p-2 -ml-1 sm:-ml-2 rounded-xl text-slate-700 hover:bg-slate-100"
             aria-label="Open menu"
           >
             <Menu className="w-5 h-5" />
@@ -122,7 +123,7 @@ export function Navbar({
         </nav>
 
         {/* Right: Minimal Utility Actions */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() => setSearchOpen((v) => !v)}
@@ -143,7 +144,8 @@ export function Navbar({
 
           <Link
             href={user ? "/account" : "/login"}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-slate-600 hover:text-slate-950 hover:bg-slate-100 text-xs font-medium whitespace-nowrap transition-colors"
+            className="inline-flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl text-slate-600 hover:text-slate-950 hover:bg-slate-100 text-xs font-medium whitespace-nowrap transition-colors"
+            aria-label={user ? "My account" : "Sign in"}
           >
             <UserIcon className="w-4 h-4" />
             <span className="hidden sm:inline">{user ? user.name.split(" ")[0] : "Sign In"}</span>
@@ -151,7 +153,8 @@ export function Navbar({
 
           <Link
             href="/cart"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-2 rounded-xl bg-slate-950 text-white text-xs font-bold hover:bg-slate-800 transition-colors whitespace-nowrap"
+            aria-label="Shopping bag"
           >
             <ShoppingBag className="w-4 h-4 text-[#F1C207]" />
             <span className="hidden sm:inline">Bag</span>
@@ -189,13 +192,15 @@ export function Navbar({
       </header>
 
       {/* Mobile Off-Canvas Drawer */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden">
-          <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
-            onClick={() => setMobileOpen(false)}
-          />
-          <div className="fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-white shadow-2xl flex flex-col z-10">
+      {mobileOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="fixed inset-0 z-[100] lg:hidden">
+            <div
+              className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+              onClick={() => setMobileOpen(false)}
+            />
+            <div className="fixed inset-y-0 left-0 h-[100dvh] w-80 max-w-[85vw] bg-white shadow-2xl flex flex-col z-10">
             <div className="p-4 border-b border-slate-200 flex items-center justify-between">
               <BrandLogo />
               <button
@@ -258,6 +263,23 @@ export function Navbar({
               ))}
 
               <div className="pt-3 border-t border-slate-200 space-y-1">
+                {user?.role === "admin" && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold bg-amber-100 text-amber-900 hover:bg-[#F1C207]"
+                  >
+                    <Shield className="w-4 h-4" /> Admin CMS
+                  </Link>
+                )}
+                <Link
+                  href={user ? "/account" : "/login"}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                >
+                  <UserIcon className="w-4 h-4" />
+                  {user ? `My Account (${user.name.split(" ")[0]})` : "Sign In / Register"}
+                </Link>
                 {[
                   { label: "Lookbooks", href: "/lookbooks" },
                   { label: "Track Order", href: "/order/track" },
@@ -276,8 +298,9 @@ export function Navbar({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+          document.body
+        )}
     </>
   );
 }

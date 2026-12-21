@@ -57,13 +57,13 @@ export function BannersManager({ banners }: { banners: Banner[] }) {
         <input required placeholder="Headline Title *" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-slate-200" />
         <input placeholder="Tag (e.g. NEW COLLECTION)" value={form.tag} onChange={(e) => setForm({ ...form, tag: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-slate-200" />
         <textarea rows={2} placeholder="Subtitle" value={form.subtitle} onChange={(e) => setForm({ ...form, subtitle: e.target.value })} className="w-full px-3 py-2 rounded-xl border border-slate-200" />
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <input placeholder="Button Text" value={form.button_text} onChange={(e) => setForm({ ...form, button_text: e.target.value })} className="px-3 py-2 rounded-xl border border-slate-200" />
           <input placeholder="Button URL" value={form.button_url} onChange={(e) => setForm({ ...form, button_url: e.target.value })} className="px-3 py-2 rounded-xl border border-slate-200" />
         </div>
         <div className="flex gap-2">
-          <input required placeholder="Image URL/Path *" value={form.image_path} onChange={(e) => setForm({ ...form, image_path: e.target.value })} className="flex-1 px-3 py-2 rounded-xl border border-slate-200" />
-          <label className="px-3 py-2 rounded-xl bg-slate-950 text-white font-bold cursor-pointer inline-flex items-center gap-1">
+          <input required placeholder="Image URL/Path *" value={form.image_path} onChange={(e) => setForm({ ...form, image_path: e.target.value })} className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200" />
+          <label className="px-3 py-2 rounded-xl bg-slate-950 text-white font-bold cursor-pointer inline-flex items-center gap-1 shrink-0">
             <Upload className="w-3.5 h-3.5 text-[#F1C207]" /> {uploading ? "..." : "R2"}
             <input type="file" accept="image/*" onChange={handleUpload} className="hidden" />
           </label>
@@ -76,14 +76,16 @@ export function BannersManager({ banners }: { banners: Banner[] }) {
 
       <div className="lg:col-span-2 space-y-4">
         {banners.map((b) => (
-          <div key={b.id} className="bg-white rounded-2xl border border-slate-200 p-4 flex items-center gap-4">
-            <img src={resolveImageUrl(b.image_path)} alt={b.title} className="w-28 h-16 rounded-xl object-cover shrink-0" />
+          <div key={b.id} className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <img src={resolveImageUrl(b.image_path)} alt={b.title} className="w-full sm:w-28 h-32 sm:h-16 rounded-xl object-cover shrink-0" />
             <div className="flex-1 min-w-0">
               <p className="text-[10px] font-bold uppercase text-[#b89104]">{b.tag || "Banner"}</p>
               <p className="font-heading font-bold text-sm text-slate-950 truncate">{b.title}</p>
               <p className="text-xs text-slate-500 truncate">{b.button_text} → {b.button_url}</p>
             </div>
-            <DeleteButton endpoint={`/api/admin/banners/${b.id}`} />
+            <div className="self-end sm:self-center shrink-0">
+              <DeleteButton endpoint={`/api/admin/banners/${b.id}`} />
+            </div>
           </div>
         ))}
       </div>

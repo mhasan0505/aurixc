@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -43,6 +43,20 @@ export function AdminShell({
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen]);
+
   const isActive = (href: string, exact?: boolean) =>
     exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
 
@@ -54,6 +68,7 @@ export function AdminShell({
           type="button"
           onClick={() => setMobileOpen(false)}
           className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:bg-slate-800"
+          aria-label="Close admin menu"
         >
           <X className="w-5 h-5" />
         </button>
@@ -119,6 +134,7 @@ export function AdminShell({
               type="button"
               onClick={() => setMobileOpen(true)}
               className="lg:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100"
+              aria-label="Open admin menu"
             >
               <Menu className="w-5 h-5" />
             </button>
