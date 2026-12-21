@@ -9,8 +9,7 @@ export async function POST(req: NextRequest): Promise<Response> {
   const body = (await req.json().catch(() => ({}))) as Record<string, unknown>;
   for (const [key, val] of Object.entries(body)) {
     if (!key) continue;
-    const group = key.startsWith("shurjopay") ? "shurjopay" : "general";
-    await setSetting(key, String(val ?? ""), group);
+    await setSetting(key, String(val ?? ""), "general");
   }
 
   return NextResponse.json({ message: "Settings saved successfully." });

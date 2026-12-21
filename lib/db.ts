@@ -26,12 +26,6 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   shipping_cost_standard: "60",
   shipping_cost_outside: "120",
   free_shipping_threshold: "3000",
-  shurjopay_environment: "sandbox",
-  shurjopay_server_url: "https://sandbox.shurjopayment.com/api",
-  shurjopay_username: "sp_sandbox",
-  shurjopay_password: "pyyk97hu&6u6",
-  shurjopay_prefix: "AUX",
-  shurjopay_store_id: "1",
 };
 
 export async function getSettings(): Promise<StoreSettings> {

@@ -16,8 +16,8 @@ export default async function RefundPolicyPage() {
           </p>
           <h2 className="font-heading font-bold text-base text-slate-950">Refund Processing</h2>
           <p>
-            Approved refunds for shurjoPay orders are issued back to the original payment method within 7–10
-            working days. Contact <span className="font-semibold text-slate-900">{settings.store_email}</span> with your order number to initiate a return.
+            Approved refunds are processed within 7–10 working days. Contact{" "}
+            <span className="font-semibold text-slate-900">{settings.store_email}</span> with your order number to initiate a return.
           </p>
         </div>
       </div>

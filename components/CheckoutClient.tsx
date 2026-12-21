@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Lock, Truck } from "lucide-react";
 import type { CartTotals, User } from "@/lib/types";
-import { formatPrice, PAYMENT_LOGOS } from "@/lib/utils";
+import { formatPrice } from "@/lib/utils";
 
 export function CheckoutClient({
   cart,
@@ -25,7 +25,7 @@ export function CheckoutClient({
     shipping_city: user?.city || "Dhaka",
     shipping_postal_code: "",
     order_notes: "",
-    payment_method: "shurjopay" as "shurjopay" | "cod",
+    payment_method: "cod" as const,
     terms_agreement: false,
   });
   const [submitting, setSubmitting] = useState(false);
@@ -173,56 +173,8 @@ export function CheckoutClient({
             </h2>
 
             <div className="space-y-3">
-              {/* shurjoPay */}
-              <label
-                className={`block rounded-2xl border-2 p-4 cursor-pointer transition-colors ${
-                  form.payment_method === "shurjopay"
-                    ? "border-[#F1C207] bg-amber-50/40"
-                    : "border-slate-200 hover:border-slate-300"
-                }`}
-              >
-                <div className="flex items-start gap-3">
-                  <input
-                    type="radio"
-                    name="payment_method"
-                    checked={form.payment_method === "shurjopay"}
-                    onChange={() => setForm({ ...form, payment_method: "shurjopay" })}
-                    className="mt-1"
-                  />
-                  <div className="flex-1 space-y-3">
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
-                      <div>
-                        <p className="font-heading font-bold text-sm text-slate-950">
-                          Online Payment via shurjoPay
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          Pay securely with bKash, Nagad, Rocket, Upay, Visa, Mastercard, or Amex
-                        </p>
-                      </div>
-                      <img src="/payment_logo/shurjopay.png" alt="shurjoPay" className="h-7 object-contain" />
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {PAYMENT_LOGOS.map((logo) => (
-                        <img
-                          key={logo.name}
-                          src={logo.src}
-                          alt={logo.name}
-                          className="h-5 w-auto object-contain bg-white px-1.5 py-0.5 rounded border border-slate-200/80"
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </label>
-
               {/* Cash on Delivery */}
-              <label
-                className={`block rounded-2xl border-2 p-4 cursor-pointer transition-colors ${
-                  form.payment_method === "cod"
-                    ? "border-[#F1C207] bg-amber-50/40"
-                    : "border-slate-200 hover:border-slate-300"
-                }`}
-              >
+              <label className="block rounded-2xl border-2 border-[#F1C207] bg-amber-50/40 p-4 cursor-pointer transition-colors">
                 <div className="flex items-center gap-3">
                   <input
                     type="radio"

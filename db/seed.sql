@@ -20,13 +20,7 @@ INSERT OR REPLACE INTO settings (key, value, group_name) VALUES
 ('currency_code', 'BDT', 'general'),
 ('shipping_cost_standard', '60', 'general'),
 ('shipping_cost_outside', '120', 'general'),
-('free_shipping_threshold', '3000', 'general'),
-('shurjopay_environment', 'sandbox', 'shurjopay'),
-('shurjopay_server_url', 'https://sandbox.shurjopayment.com/api', 'shurjopay'),
-('shurjopay_username', 'sp_sandbox', 'shurjopay'),
-('shurjopay_password', 'pyyk97hu&6u6', 'shurjopay'),
-('shurjopay_prefix', 'AUX', 'shurjopay'),
-('shurjopay_store_id', '1', 'shurjopay');
+('free_shipping_threshold', '3000', 'general');
 
 -- Primary Categories (4)
 INSERT OR IGNORE INTO categories (id, name, slug, description, image, parent_id, is_featured, is_active, sort_order) VALUES

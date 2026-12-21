@@ -72,7 +72,7 @@ export default async function AdminOrderDetailPage({
 
           {order.payment_data && (
             <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
-              <h3 className="font-heading font-bold text-sm text-slate-950">shurjoPay Verification Payload</h3>
+              <h3 className="font-heading font-bold text-sm text-slate-950">Payment Verification Payload</h3>
               <pre className="text-[11px] bg-slate-950 text-emerald-300 p-4 rounded-xl overflow-x-auto">
                 {typeof order.payment_data === "string"
                   ? order.payment_data

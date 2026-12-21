@@ -104,9 +104,6 @@ CREATE TABLE IF NOT EXISTS orders (
   payment_status TEXT NOT NULL DEFAULT 'pending',
   status TEXT NOT NULL DEFAULT 'pending',
   transaction_id TEXT,
-  shurjopay_order_id TEXT,
-  bank_trx_id TEXT,
-  sp_code TEXT,
   payment_data TEXT,
   order_notes TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now')),
@@ -114,7 +111,6 @@ CREATE TABLE IF NOT EXISTS orders (
 );
 CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders(user_id);
 CREATE INDEX IF NOT EXISTS idx_orders_order_number ON orders(order_number);
-CREATE INDEX IF NOT EXISTS idx_orders_shurjopay_order_id ON orders(shurjopay_order_id);
 
 CREATE TABLE IF NOT EXISTS order_items (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

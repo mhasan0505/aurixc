@@ -26,10 +26,5 @@
 			"bucket_name": "aurixc-media",
 			"remote": true
 		}
-	],
-	"vars": {
-		"SHURJOPAY_ENVIRONMENT": "sandbox",
-		"SHURJOPAY_SERVER_URL": "https://sandbox.shurjopayment.com/api",
-		"SHURJOPAY_PREFIX": "AUX"
-	}
+	]
 }

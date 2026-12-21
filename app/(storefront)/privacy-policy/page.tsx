@@ -15,10 +15,10 @@ export default async function PrivacyPolicyPage() {
             protecting your personal data. We collect only the information required to process orders, arrange
             delivery, and provide customer support.
           </p>
-          <h2 className="font-heading font-bold text-base text-slate-950">Payment Security</h2>
+          <h2 className="font-heading font-bold text-base text-slate-950">Order &amp; Data Security</h2>
           <p>
-            Online payments are processed securely through shurjoPay&apos;s PCI-compliant SSL gateway. We never
-            store your card numbers or mobile banking PINs on our servers.
+            All checkout and account connections are protected with industry-standard SSL encryption. We never
+            sell or share your personal information with third parties.
           </p>
           <h2 className="font-heading font-bold text-base text-slate-950">Contact</h2>
           <p>

@@ -67,12 +67,9 @@ export default async function OrderSuccessPage({
         </div>
 
         {order.payment_status === "paid" && order.transaction_id && (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center justify-between gap-4 text-xs">
-            <div>
-              <p className="font-bold text-emerald-900">Verified shurjoPay Transaction</p>
-              <p className="text-emerald-700 font-mono mt-0.5">Trx ID: {order.transaction_id}</p>
-            </div>
-            <img src="/payment_logo/shurjopay.png" alt="shurjoPay" className="h-7 object-contain" />
+          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-xs">
+            <p className="font-bold text-emerald-900">Verified Payment Transaction</p>
+            <p className="text-emerald-700 font-mono mt-0.5">Trx ID: {order.transaction_id}</p>
           </div>
         )}
 

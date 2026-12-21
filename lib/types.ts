@@ -139,13 +139,10 @@ export interface Order {
   discount_amount: number;
   coupon_code: string | null;
   total_amount: number;
-  payment_method: "cod" | "shurjopay";
+  payment_method: "cod";
   payment_status: "pending" | "paid" | "failed" | "refunded" | "cancelled";
   status: "pending" | "processing" | "shipped" | "delivered" | "cancelled";
   transaction_id: string | null;
-  shurjopay_order_id: string | null;
-  bank_trx_id: string | null;
-  sp_code: string | null;
   payment_data: Record<string, unknown> | null;
   order_notes: string | null;
   created_at: string;
@@ -211,11 +208,5 @@ export interface StoreSettings {
   shipping_cost_standard: string;
   shipping_cost_outside: string;
   free_shipping_threshold: string;
-  shurjopay_environment: string;
-  shurjopay_server_url: string;
-  shurjopay_username: string;
-  shurjopay_password: string;
-  shurjopay_prefix: string;
-  shurjopay_store_id: string;
   [key: string]: string;
 }

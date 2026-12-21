@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
-import { clearCart, getCartState, getCartTotals, saveCartState } from "@/lib/cart";
+import { clearCart, getCartTotals } from "@/lib/cart";
 import { getDB } from "@/lib/db";
 import { generateOrderNumber } from "@/lib/utils";
 
@@ -18,7 +18,7 @@ export async function POST(req: NextRequest): Promise<Response> {
     shipping_city?: string;
     shipping_postal_code?: string;
     order_notes?: string;
-    payment_method?: "cod" | "shurjopay";
+    payment_method?: "cod";
     terms_agreement?: boolean;
   };
 
@@ -37,7 +37,7 @@ export async function POST(req: NextRequest): Promise<Response> {
       { status: 422 }
     );
   }
-  const paymentMethod = body.payment_method === "shurjopay" ? "shurjopay" : "cod";
+  const paymentMethod = "cod";
 
   const user = await getCurrentUser();
   const db = getDB();
@@ -101,16 +101,6 @@ export async function POST(req: NextRequest): Promise<Response> {
   );
   if (itemStmts.length > 0) {
     await db.batch(itemStmts);
-  }
-
-  if (paymentMethod === "shurjopay") {
-    const state = await getCartState();
-    state.pending_order_number = orderNumber;
-    await saveCartState(state);
-    return NextResponse.json({
-      order_number: orderNumber,
-      redirect_url: `/payment/shurjopay/initiate/${orderNumber}`,
-    });
   }
 
   await clearCart();

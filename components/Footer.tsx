@@ -20,7 +20,7 @@ export function Footer({
             { icon: Truck, title: "Fast Nationwide Delivery", sub: `${settings.delivery_time_inside_dhaka} inside Dhaka` },
             { icon: RefreshCw, title: "7-Day Easy Returns", sub: settings.refund_timeline },
             { icon: ShieldCheck, title: "100% Curated Authenticity", sub: "Quality checked before dispatch" },
-            { icon: Lock, title: "Secure Payments", sub: "shurjoPay SSL & Cash on Delivery" },
+            { icon: Lock, title: "Secure Checkout", sub: "Reliable Cash on Delivery nationwide" },
           ].map((item) => (
             <div key={item.title} className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-slate-950 text-[#F1C207] flex items-center justify-center shrink-0">
@@ -96,7 +96,7 @@ export function Footer({
               Cash on Delivery
             </span>
             <span className="text-[11px] text-slate-500 font-medium">
-              256-bit SSL Encrypted Checkout via shurjoPay
+              256-bit SSL Encrypted Checkout
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">

@@ -44,7 +44,7 @@ export default async function AboutPage() {
               timeless aesthetics, and everyday dependability.
             </p>
             <p className="text-sm text-slate-600 leading-relaxed">
-              With nationwide doorstep delivery, transparent shurjoPay SSL payments, and a 7-day
+              With nationwide doorstep delivery, transparent checkout, and a 7-day
               hassle-free return guarantee, we make online shopping effortless across Bangladesh.
             </p>
             <div>

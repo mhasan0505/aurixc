@@ -22,8 +22,8 @@ declare global {
 declare namespace VinextRouteTypes {
   type PageRoute = "/" | "/about" | "/account" | "/admin" | "/admin/banners" | "/admin/categories" | "/admin/coupons" | "/admin/customers" | "/admin/customers/[id]" | "/admin/login" | "/admin/lookbooks" | "/admin/orders" | "/admin/orders/[id]" | "/admin/products" | "/admin/products/[id]/edit" | "/admin/products/new" | "/admin/settings" | "/cart" | "/checkout" | "/contact" | "/login" | "/lookbooks" | "/lookbooks/[slug]" | "/order/success/[orderNumber]" | "/order/track" | "/privacy-policy" | "/register" | "/return-and-refund-policy" | "/shop" | "/shop/[slug]" | "/terms-and-conditions";
   type LayoutRoute = "/" | "/(storefront)" | "/admin";
-  type RouteHandlerRoute = "/api/admin/banners" | "/api/admin/banners/[id]" | "/api/admin/categories" | "/api/admin/categories/[id]" | "/api/admin/coupons" | "/api/admin/coupons/[id]" | "/api/admin/login" | "/api/admin/logout" | "/api/admin/lookbooks" | "/api/admin/lookbooks/[id]" | "/api/admin/orders/[id]/status" | "/api/admin/products" | "/api/admin/products/[id]" | "/api/admin/settings" | "/api/admin/settings/shurjopay/test" | "/api/admin/upload" | "/api/auth/login" | "/api/auth/logout" | "/api/auth/register" | "/api/cart" | "/api/cart/coupon" | "/api/checkout" | "/api/contact" | "/api/media/[...key]" | "/payment/shurjopay/callback" | "/payment/shurjopay/cancel" | "/payment/shurjopay/initiate/[orderNumber]";
-  type AppRoute = "/" | "/(storefront)" | "/about" | "/account" | "/admin" | "/admin/banners" | "/admin/categories" | "/admin/coupons" | "/admin/customers" | "/admin/customers/[id]" | "/admin/login" | "/admin/lookbooks" | "/admin/orders" | "/admin/orders/[id]" | "/admin/products" | "/admin/products/[id]/edit" | "/admin/products/new" | "/admin/settings" | "/api/admin/banners" | "/api/admin/banners/[id]" | "/api/admin/categories" | "/api/admin/categories/[id]" | "/api/admin/coupons" | "/api/admin/coupons/[id]" | "/api/admin/login" | "/api/admin/logout" | "/api/admin/lookbooks" | "/api/admin/lookbooks/[id]" | "/api/admin/orders/[id]/status" | "/api/admin/products" | "/api/admin/products/[id]" | "/api/admin/settings" | "/api/admin/settings/shurjopay/test" | "/api/admin/upload" | "/api/auth/login" | "/api/auth/logout" | "/api/auth/register" | "/api/cart" | "/api/cart/coupon" | "/api/checkout" | "/api/contact" | "/api/media/[...key]" | "/cart" | "/checkout" | "/contact" | "/login" | "/lookbooks" | "/lookbooks/[slug]" | "/order/success/[orderNumber]" | "/order/track" | "/payment/shurjopay/callback" | "/payment/shurjopay/cancel" | "/payment/shurjopay/initiate/[orderNumber]" | "/privacy-policy" | "/register" | "/return-and-refund-policy" | "/shop" | "/shop/[slug]" | "/terms-and-conditions";
+  type RouteHandlerRoute = "/api/admin/banners" | "/api/admin/banners/[id]" | "/api/admin/categories" | "/api/admin/categories/[id]" | "/api/admin/coupons" | "/api/admin/coupons/[id]" | "/api/admin/login" | "/api/admin/logout" | "/api/admin/lookbooks" | "/api/admin/lookbooks/[id]" | "/api/admin/orders/[id]/status" | "/api/admin/products" | "/api/admin/products/[id]" | "/api/admin/settings" | "/api/admin/upload" | "/api/auth/login" | "/api/auth/logout" | "/api/auth/register" | "/api/cart" | "/api/cart/coupon" | "/api/checkout" | "/api/contact" | "/api/media/[...key]";
+  type AppRoute = "/" | "/(storefront)" | "/about" | "/account" | "/admin" | "/admin/banners" | "/admin/categories" | "/admin/coupons" | "/admin/customers" | "/admin/customers/[id]" | "/admin/login" | "/admin/lookbooks" | "/admin/orders" | "/admin/orders/[id]" | "/admin/products" | "/admin/products/[id]/edit" | "/admin/products/new" | "/admin/settings" | "/api/admin/banners" | "/api/admin/banners/[id]" | "/api/admin/categories" | "/api/admin/categories/[id]" | "/api/admin/coupons" | "/api/admin/coupons/[id]" | "/api/admin/login" | "/api/admin/logout" | "/api/admin/lookbooks" | "/api/admin/lookbooks/[id]" | "/api/admin/orders/[id]/status" | "/api/admin/products" | "/api/admin/products/[id]" | "/api/admin/settings" | "/api/admin/upload" | "/api/auth/login" | "/api/auth/logout" | "/api/auth/register" | "/api/cart" | "/api/cart/coupon" | "/api/checkout" | "/api/contact" | "/api/media/[...key]" | "/cart" | "/checkout" | "/contact" | "/login" | "/lookbooks" | "/lookbooks/[slug]" | "/order/success/[orderNumber]" | "/order/track" | "/privacy-policy" | "/register" | "/return-and-refund-policy" | "/shop" | "/shop/[slug]" | "/terms-and-conditions";
 
   interface ParamMap {
     "/": {};
@@ -58,7 +58,6 @@ declare namespace VinextRouteTypes {
     "/api/admin/products": {};
     "/api/admin/products/[id]": { id: string; };
     "/api/admin/settings": {};
-    "/api/admin/settings/shurjopay/test": {};
     "/api/admin/upload": {};
     "/api/auth/login": {};
     "/api/auth/logout": {};
@@ -76,9 +75,6 @@ declare namespace VinextRouteTypes {
     "/lookbooks/[slug]": { slug: string; };
     "/order/success/[orderNumber]": { orderNumber: string; };
     "/order/track": {};
-    "/payment/shurjopay/callback": {};
-    "/payment/shurjopay/cancel": {};
-    "/payment/shurjopay/initiate/[orderNumber]": { orderNumber: string; };
     "/privacy-policy": {};
     "/register": {};
     "/return-and-refund-policy": {};

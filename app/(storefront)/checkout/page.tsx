@@ -37,7 +37,7 @@ export default async function CheckoutPage({
       <PageHeader
         tag="SECURE CHECKOUT"
         title="Complete Your Order"
-        subtitle="Encrypted payments via shurjoPay or convenient Cash on Delivery nationwide."
+        subtitle="Fast, reliable Cash on Delivery across all 64 districts."
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <CheckoutClient cart={cart} user={user} flashError={flashError} flashInfo={flashInfo} />

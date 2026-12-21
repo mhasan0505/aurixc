@@ -74,7 +74,7 @@ export default async function HomePage() {
         {[
           { icon: Truck, title: "Express Nationwide Shipping", desc: "Fast tracked delivery across all 64 districts" },
           { icon: ShieldCheck, title: "Verified Authenticity", desc: "Every item inspected before dispatch" },
-          { icon: CreditCard, title: "shurjoPay & COD", desc: "bKash, Nagad, Cards or Cash on Delivery" },
+          { icon: CreditCard, title: "Cash on Delivery", desc: "Pay conveniently at your doorstep nationwide" },
           { icon: Award, title: "7-Day Hassle-Free Return", desc: "Easy exchanges and transparent support" },
         ].map((pillar) => (
           <div

@@ -143,7 +143,7 @@ export default async function AdminDashboardPage() {
                 Add New Product <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link href="/admin/settings" className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 font-semibold">
-                Configure shurjoPay <ArrowRight className="w-3.5 h-3.5" />
+                Store Settings <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
